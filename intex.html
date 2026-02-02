@@ -1,0 +1,127 @@
+<!DOCTYPE html> html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Queue System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #007BFF;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background-color: #e0f7ff;
+        }
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .hero button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .hero button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Result Section */
+        .result {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #007BFF;
+            color: white;
+            text-align: center;c
+            padding: 15px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+    </style>
+</head>
+<body>
+c
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>Smart Queue System</h1>
+        <div>
+            <a href="#">Home</a>
+            <a href="#">Generate Token</a>c
+            <a href="#">Queue Status</a>
+            <a href="#">Admin Dashboard</a>
+            <a href="https://github.com/priyak6929-design/smart-queue-system.git" target="_blank">GitHub</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Welcome to Smart Queue System</h2>
+        <p>Generate your token and see your predicted waiting time instantly!</p>
+        <button onclick="generateToken()">Generate Token</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Queue System | Demo Version
+    </div>
+
+    <!-- JS for Token & Waiting Time -->
+    <script>
+        let tokenNumber = 0;
+
+        function generateToken() {
+            tokenNumber++;
+            let averageServiceTime = 5; // minutes per token
+            let tokensAhead = Math.floor(Math.random() * 5); // demo random queue
+            let waitingTime = averageServiceTime * tokensAhead;
+
+            document.getElementById("result").innerHTML =
+                "Your Token Number: <b>" + tokenNumber + "</b><br>" +
+                "Tokens Ahead: <b>" + tokensAhead + "</b><br>" +
+                "Predicted Waiting Time: <b>" + waitingTime + " minutes</b>";
+        }
+    </script>
+
+</body>
+</html>
